@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mission 12th 85% — Ritik Roushan</title><meta name="theme-color" content="#070b1a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b1a;color:#eef2ff;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1400&q=70&auto=format&fit=crop') center/cover;filter:blur(14px) brightness(.45);transform:scale(1.15);animation:zoom 26s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.28) translateY(-14px)}}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;opacity:.55;animation:float 11s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#6d28d9;top:-90px;left:-70px}.b2{width:300px;height:300px;background:#0891b2;bottom:-80px;right:-60px;animation-delay:-5s}.b3{width:200px;height:200px;background:#db2777;top:45%;left:65%;animation-delay:-2s}
+@keyframes float{to{transform:translate(34px,-42px)}}
+.wrap{max-width:1080px;margin:auto;padding:16px 14px 110px}
+.glass{background:rgba(13,18,40,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.hero{position:relative;overflow:hidden;padding:26px 20px;margin-top:8px;animation:rise .7s both}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.hero>*{position:relative}.tag{display:inline-block;background:linear-gradient(90deg,#7c3aed,#06b6d4);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.6px}
+h1{font-size:clamp(32px,7vw,56px);line-height:1.05;margin:12px 0 6px;background:linear-gradient(90deg,#fff,#a5f3fc,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#c7d2fe;font-weight:600}.btn{border:0;cursor:pointer;font-weight:800;border-radius:14px;padding:12px 16px;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb);transition:.2s;font-size:15px}
+.btn:active{transform:scale(.96)}.btn.alt{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{padding:16px 8px;text-align:center;animation:rise .7s both}.stat b{font-size:clamp(22px,5vw,36px);display:block;color:#67e8f9;text-shadow:0 0 18px rgba(103,232,249,.7)}
+.stat span{font-size:12px;color:#c7d2fe;font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+h2{font-size:21px;margin:4px 0 12px}.card{padding:18px;margin:14px 0;animation:rise .7s both}
+.bar{height:14px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#06b6d4,#a855f7);border-radius:99px;transition:width .6s}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nav .btn{padding:10px 13px}input[type=date],input[type=text]{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:11px;font-size:15px;color-scheme:dark}
+#dateTitle{font-size:19px;font-weight:900;flex:1;text-align:center;min-width:170px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);margin:9px 0;transition:.25s}
+.task.done{opacity:.55}.task.done .tt{text-decoration:line-through}
+.tick{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid #67e8f9;background:transparent;color:#fff;font-size:16px;cursor:pointer;transition:.2s}
+.done .tick{background:#22c55e;border-color:#22c55e;box-shadow:0 0 16px rgba(34,197,94,.8)}
+.time{font-size:12px;font-weight:900;color:#f0abfc;letter-spacing:.4px}.tt{font-weight:800;font-size:16px;margin:2px 0}.td{color:#c7d2fe;font-size:13.5px;line-height:1.45}
+.task a{color:#67e8f9;font-weight:800;text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.count{padding:16px;text-align:center}.count b{font-size:40px;display:block}.count .row{justify-content:center;margin-top:8px}
+.count button{width:44px;height:44px;border-radius:50%;border:0;font-size:22px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#db2777,#7c3aed)}
+.count button:active{transform:scale(.92)}
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.exam{padding:14px;text-align:center}.exam b{font-size:26px;color:#fbbf24;display:block}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pics img{width:100%;height:130px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.2)}
+.note{font-size:13.5px;color:#c7d2fe;line-height:1.55}.warn{color:#fcd34d}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9;display:flex;gap:6px;padding:8px;border-radius:99px;background:rgba(10,14,34,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.dock button{border:0;background:transparent;color:#e0e7ff;font-weight:800;padding:10px 13px;border-radius:99px;cursor:pointer;font-size:13.5px}
+.dock button.on{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff}
+.allrow{padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05);margin:7px 0;cursor:pointer;border:1px solid rgba(255,255,255,.08)}
+.allrow:hover{background:rgba(124,58,237,.25)}.allrow b{color:#67e8f9}
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-90px);z-index:20;background:linear-gradient(90deg,#16a34a,#0891b2);padding:13px 20px;border-radius:99px;font-weight:900;transition:.4s;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.pics img{height:92px}}
+</style></head><body><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="toast"></div>
+<div class="wrap">
+<header class="hero glass"><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=70&auto=format&fit=crop" alt="">
+<span class="tag">CBSE CLASS 12 • BOARD 2027</span><h1>Mission 12th 85% 🎯</h1>
+<p class="sub">Ritik Roushan • Physics • Chemistry • Biology • English • Computer Science<br>13 Dec 2026 – 31 Mar 2027 • Roz 5 ghante padhai + dukaan + business</p>
+<div class="row"><button class="btn" id="installBtn">📲 App Install Karo</button><button class="btn alt" id="notifBtn">🔔 Notification ON Karo</button><button class="btn alt" id="alarmBtn">⏰ Alarm Test</button></div>
+<p class="note" style="margin-top:10px" id="notifState"></p></header>
+
+<section class="stats">
+<div class="stat glass"><b id="sDays">0</b><span>Physics exam me din</span></div>
+<div class="stat glass"><b id="sDone">0</b><span>Aaj done / total</span></div>
+<div class="stat glass"><b id="sPct">0%</b><span>Aaj ka progress</span></div>
+<div class="stat glass"><b id="sTotal">0</b><span>Kul tick (sab din)</span></div>
+</section>
+
+<section class="card glass" id="todaySec">
+<div class="nav"><button class="btn alt" id="prevD">◀</button><div id="dateTitle"></div><button class="btn alt" id="nextD">▶</button>
+<input type="date" id="datePick" min="2026-12-13" max="2027-03-31"><button class="btn" id="todayBtn">Aaj</button></div>
+<div class="bar" style="margin:14px 0"><i id="prog"></i></div>
+<div id="tasks"></div>
+<div class="row"><input type="text" id="newTodo" placeholder="Apna kaam likho… (jaise: kal Delhi jana)" style="flex:1;min-width:200px"><button class="btn" id="addTodo">+ Add</button></div>
+<p class="note" style="margin-top:10px">Tick karne se done save ho jata hai isi phone me. Jo baki reh gaya, Mister bata dena — update kar dungi.</p>
+</section>
+
+<section class="card glass" id="bizSec"><h2>💼 Roz ka Business Count</h2>
+<div class="grid">
+<div class="count glass"><span>🪪 NFC Card Sell</span><b id="cNfc">0</b><div class="row"><button data-c="nfc|-1">−</button><button data-c="nfc|1">+</button></div></div>
+<div class="count glass"><span>👕 T-Shirt Order</span><b id="cTee">0</b><div class="row"><button data-c="tee|-1">−</button><button data-c="tee|1">+</button></div></div>
+<div class="count glass"><span>📞 Client Calls (target 20)</span><b id="cCall">0</b><div class="row"><button data-c="call|-1">−</button><button data-c="call|1">+</button></div></div>
+<div class="count glass"><span>💬 WhatsApp Follow-up</span><b id="cWa">0</b><div class="row"><button data-c="wa|-1">−</button><button data-c="wa|1">+</button></div></div>
+</div><p class="note" style="margin-top:10px">Count date ke hisaab se save hota hai. Upar date badal kar purana din bhi dekh sakte ho.</p></section>
+
+<section class="card glass"><h2>📸 Mission Gallery</h2><div class="pics">
+<img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=700&q=70&auto=format&fit=crop" alt="Physics">
+<img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&q=70&auto=format&fit=crop" alt="Chemistry">
+<img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&q=70&auto=format&fit=crop" alt="Biology">
+</div></section>
+
+<section class="card glass" id="examSec"><h2>🏆 Exam Countdown</h2><div class="exams" id="exams"></div></section>
+
+<section class="card glass" id="alarmSec"><h2>🔔 Notification / Alarm Setup</h2>
+<p class="note">Upar <b>Notification ON Karo</b> dabao aur Allow karo. App <b>khula ya installed</b> ho to har timetable time par notification + alarm sound aayega: 7:30 uthna, 8:00 CS, 9:30 dukaan, 4:00 ghar, 7:00 lecture, 8:00 dusra subject, 9:00 dinner, 9:30 English, 10:00 main class, 11:55 checklist, 12:00 sona.</p>
+<p class="note warn" style="margin-top:8px">⚠️ Sach baat: browser/app poori tarah band ho to website alarm nahi baja sakti — ye browser ki limit hai. Isliye phone ka apna alarm 7:30 par bhi set rakho, aur WhatsApp par mere reminder alag se aate rahenge.</p>
+<div class="row"><button class="btn" id="notifBtn2">🔔 Notification ON Karo</button><button class="btn alt" id="testNotif">Test Notification Bhejo</button></div></section>
+
+<section class="card glass" id="allSec"><h2>📅 A–Z Poora Timetable (13 Dec – 31 Mar)</h2>
+<input type="text" id="search" placeholder="Topic search karo… (jaise Optics, SQL, Evolution)" style="width:100%;margin-bottom:10px">
+<div id="allList"></div></section>
+
+<section class="card glass"><h2>📌 Padhai ke Niyam</h2><p class="note">
+PW lecture 1x/1.25x, kathin topic 1x • Physics roz 15–20 numericals • Chemistry 15–20 sawal/reactions • Biology NCERT line-by-line + diagrams + 20–30 MCQ • English summary/theme/likhit uttar • CS Python/SQL khud code likho • Har chapter baad NCERT + PYQ, galat sawal Error Notebook me • Revision: agle din, 3 din baad, 7 din baad • Sunday: 2h week revision + 1h weak test + 1h galat sawal + 1h adhura pura • Sample paper 3 ghante me, phir 30–45 min analysis • Ek din chhoote to agle din double bojh nahi, Sunday buffer me pura karo.</p></section>
+</div>
+<nav class="dock"><button data-go="todaySec" class="on">📚 Aaj</button><button data-go="bizSec">💼 Business</button><button data-go="examSec">🏆 Exam</button><button data-go="alarmSec">🔔 Alarm</button><button data-go="allSec">📅 Sab Din</button></nav>
+<script>
+const R=`2026-12-13|Electric Charges and Fields P1|Biology: Sexual Reproduction in Flowering Plants|The Last Lesson|Python Revision
+2026-12-14|Electric Charges P2 + PYQ|Biology diagrams|The Last Lesson Questions|Python Functions
+2026-12-15|Electrostatic Potential P1|Biology: Human Reproduction|Lost Spring|Functions
+2026-12-16|Capacitance + numericals + PYQ|Human Reproduction|Lost Spring Questions|Functions practice
+2026-12-17|Current Electricity P1|Reproductive Health|Deep Water|Function arguments
+2026-12-18|Current Electricity P2 + numericals|Reproductive Health revision|Deep Water Questions|Scope and return
+2026-12-19|Moving Charges and Magnetism P1|Principles of Inheritance P1|The Rattrap|Exception Handling
+2026-12-20|Moving Charges P2|Principles of Inheritance P2|The Rattrap Questions|Exception Handling
+2026-12-21|Magnetism and Matter P1|Inheritance|Indigo|try-except
+2026-12-22|Magnetism and Matter P2 + PYQ|Inheritance Questions|Indigo Questions|Exception practice
+2026-12-23|Electromagnetic Induction P1|Molecular Basis P1|Poets and Pancakes|Text Files
+2026-12-24|Electromagnetic Induction P2|Molecular Basis P2|Poets and Pancakes Questions|Text Files
+2026-12-25|Alternating Current P1|Molecular Basis P3|The Interview|File modes
+2026-12-26|Alternating Current P2 + numericals|Molecular Basis Questions|The Interview Questions|Read/Write
+2026-12-27|Electromagnetic Waves pura|Evolution|Going Places|File Handling
+2026-12-28|EM Waves PYQ + Physics revision|Evolution Questions|Going Places Questions|File Handling practice
+2026-12-29|Ray Optics P1|Human Health and Diseases|My Mother at Sixty-Six|Binary Files
+2026-12-30|Ray Optics P2|Human Health|My Mother Questions|Binary Files
+2026-12-31|Ray Optics numericals + PYQ|Microbes in Human Welfare|Keeping Quiet|Binary Files
+2027-01-01|Ray Optics revision + PYQ|Biotechnology Principles|A Thing of Beauty|Binary Files
+2027-01-02|Wave Optics P1|Biotechnology Principles|A Thing of Beauty Questions|CSV Files
+2027-01-03|Wave Optics P2 + PYQ|Biotechnology Applications|A Roadside Stand|CSV Files
+2027-01-04|Dual Nature of Radiation|Biotechnology Applications|A Roadside Stand Questions|CSV practice
+2027-01-05|Atoms pura|Organisms and Populations|Aunt Jennifer's Tigers|Stack
+2027-01-06|Atoms PYQ + numericals|Organisms and Populations|Aunt Jennifer Questions|Stack
+2027-01-07|Nuclei pura|Ecosystem|The Third Level|Stack practice
+2027-01-08|Semiconductor Electronics|Ecosystem|The Third Level Questions|Computer Networks
+2027-01-09|Semiconductor PYQ + Physics full revision|Biodiversity|The Tiger King|Computer Networks
+2027-01-10|Chemistry: Solutions P1|Sexual Reproduction revision|The Tiger King Questions|Networks
+2027-01-11|Solutions P2 + numericals|Human Reproduction revision|Journey to the End of the Earth|Networks
+2027-01-12|Electrochemistry P1|Reproductive Health revision|Journey Questions|Networks
+2027-01-13|Electrochemistry P2 + numericals|Inheritance revision|The Enemy|DBMS
+2027-01-14|Chemical Kinetics P1|Molecular Basis revision|The Enemy Questions|DBMS
+2027-01-15|Chemical Kinetics P2 + PYQ|Evolution revision|On the Face of It|SQL basics
+2027-01-16|d- and f-Block P1|Human Health revision|On the Face of It Questions|SQL SELECT
+2027-01-17|d- and f-Block P2|Microbes revision|Memories of Childhood|SQL WHERE
+2027-01-18|Coordination Compounds P1|Biotechnology revision|Memories Questions|SQL functions
+2027-01-19|Coordination Compounds P2|Biotech Applications revision|Flamingo revision|GROUP BY
+2027-01-20|Haloalkanes and Haloarenes P1|Organisms and Populations|Writing Skills|ORDER BY
+2027-01-21|Haloalkanes P2|Ecosystem|Notice/Invitation|UPDATE/DELETE
+2027-01-22|Alcohols Phenols Ethers P1|Biodiversity|Formal Letter|SQL practice
+2027-01-23|Alcohols P2|Biology diagrams|Article/Report|Python-SQL
+2027-01-24|Aldehydes Ketones Acids P1|Biology MCQ|Reading Comprehension|Python-SQL
+2027-01-25|Aldehydes P2|Biology NCERT Questions|Writing practice|Python-SQL
+2027-01-26|Amines P1|Biology PYQ|Literature revision|SQL revision
+2027-01-27|Amines P2 + PYQ|Biology diagrams|Literature Questions|SQL Questions
+2027-01-28|Biomolecules P1|Biology weak topics|Reading practice|CS PYQ
+2027-01-29|Biomolecules P2 + Chemistry revision|Biology chapter test|Writing practice|CS PYQ
+2027-01-30|Physics Final: Electrostatics + PYQ|Chemistry: Solutions|Biology diagrams|CS revision
+2027-01-31|Current Electricity + numericals|Electrochemistry|English writing|CS Python
+2027-02-01|Moving Charges and Magnetism|Chemical Kinetics|CS Python|Python practice
+2027-02-02|Magnetism and Matter + EMI|d/f Block|Biology MCQ|CS practice
+2027-02-03|Alternating Current + EM Waves|Coordination Compounds|English literature|CS revision
+2027-02-04|Ray Optics|Haloalkanes|CS SQL|SQL practice
+2027-02-05|Wave Optics|Alcohols/Phenols/Ethers|Biology NCERT|CS revision
+2027-02-06|Dual Nature + Atoms|Aldehydes/Ketones|English writing|CS practice
+2027-02-07|Nuclei + Semiconductor|Amines/Biomolecules|CS PYQ|CS PYQ
+2027-02-08|Physics Sample Paper 1|Galat Chemistry topics|Paper analysis|CS revision
+2027-02-09|Physics Sample Paper 2|Organic reactions|Biology diagrams|CS practice
+2027-02-10|Physics weak chapters|Physical Chemistry formulas|English revision|CS revision
+2027-02-11|Physics PYQ Set 1|Chemistry PYQ|CS revision|CS PYQ
+2027-02-12|Physics PYQ Set 2|Chemistry reactions|Biology MCQ|CS practice
+2027-02-13|Physics Sample Paper 3|Formula revision|Galat sawal|CS revision
+2027-02-14|Full Physics revision|Chemistry short revision|Halka abhyas|Halka CS
+2027-02-15|Formula diagrams definitions halka revision|Sirf zaroori formulas|Samay par sona|Halka CS
+2027-02-16|🏆 PHYSICS BOARD EXAM|Exam day — halka revision|All the best Mister!|—
+2027-02-17|Chemistry Final: Solutions + numericals|Biology: Reproduction|English literature|CS Python
+2027-02-18|Electrochemistry|Genetics|CS Python|Python practice
+2027-02-19|Chemical Kinetics|Molecular Basis|English writing|CS SQL
+2027-02-20|d/f Block + Coordination|Evolution|CS SQL|SQL practice
+2027-02-21|Haloalkanes + Alcohols|Human Health|English Questions|CS PYQ
+2027-02-22|Aldehydes + Ketones + Acids|Microbes|CS PYQ|CS PYQ
+2027-02-23|Amines + Biomolecules|Biotechnology|English revision|CS practice
+2027-02-24|Chemistry Sample Paper 1|Ecology|CS practice|CS practice
+2027-02-25|Chemistry Sample Paper 2 + analysis|Biology MCQ|English writing|CS revision
+2027-02-26|Chemistry full revision + galat sawal|Biology diagrams|Halka CS revision|Halka CS
+2027-02-27|🏆 CHEMISTRY BOARD EXAM|Exam day — halka revision|All the best Mister!|—
+2027-02-28|English Final: Flamingo prose|Vistas revision|Biology NCERT|CS SQL
+2027-03-01|Poems + poetic devices|Literature Questions|Biology diagrams|CS Python
+2027-03-02|Writing Skills|Reading Comprehension|Biology PYQ|CS Networks
+2027-03-03|English Sample Paper 1|Galtiyon ka sudhar|Biology MCQ|CS PYQ
+2027-03-04|English Sample Paper 2 + full revision|Weak topics|Biology diagrams|Halka CS
+2027-03-05|🏆 ENGLISH BOARD EXAM|Exam day — halka revision|All the best Mister!|—
+2027-03-06|Biology Final: Sexual Reproduction Flowering|Biology NCERT + diagrams|CS 1 ghanta|Python Functions
+2027-03-07|Human Reproduction|Biology MCQ/PYQ|CS 1 ghanta|Exception Handling
+2027-03-08|Reproductive Health|Diagrams revision|CS 1 ghanta|Text File Handling
+2027-03-09|Principles of Inheritance|Likhit uttar|CS 1 ghanta|Binary File Handling
+2027-03-10|Molecular Basis P1|MCQ practice|CS 1 ghanta|CSV Files
+2027-03-11|Molecular Basis P2|PYQ practice|CS 1 ghanta|Stack
+2027-03-12|Evolution|Diagrams|CS 1 ghanta|Computer Networks
+2027-03-13|Human Health and Diseases|NCERT line-by-line|CS 1 ghanta|DBMS
+2027-03-14|Microbes in Human Welfare|MCQ|CS 1 ghanta|SQL
+2027-03-15|Biotechnology Principles|Diagrams|CS 1 ghanta|Python-SQL
+2027-03-16|Biotechnology Applications|PYQ|CS 1 ghanta|SQL PYQ
+2027-03-17|Organisms and Populations|MCQ|CS 1 ghanta|Python practice
+2027-03-18|Ecosystem|Diagrams|CS 1 ghanta|Networks revision
+2027-03-19|Biodiversity and Conservation|NCERT revision|CS sample Questions|CS sample
+2027-03-20|Biology Sample Paper 1|Paper analysis|CS PYQ|CS PYQ
+2027-03-21|Biology Sample Paper 2|Paper analysis|SQL practice|SQL
+2027-03-22|Biology Sample Paper 3 + analysis|Galat MCQ sudhar|Python practice|Python
+2027-03-23|Biology NCERT line-by-line + diagrams|Weak topics|CS important programs|Programs
+2027-03-24|Biology full revision + galat MCQ|Halka revision|Halka CS revision|Halka CS
+2027-03-25|🏆 BIOLOGY BOARD EXAM|Exam day — halka revision|All the best Mister!|—
+2027-03-26|CS Final: Python Functions + Exception|Programs practice|SQL revision|SQL
+2027-03-27|Text/Binary/CSV Files|File Handling programs|Stack + Networks|Networks
+2027-03-28|DBMS + SQL|SQL queries|Python-SQL Connectivity|Python-SQL
+2027-03-29|CS Sample Paper 1|Galat sawal sudharna|Important programs|Programs
+2027-03-30|CS Sample Paper 2 + final revision|SQL + Python formulas|Halka revision, samay par sona|Halka CS
+2027-03-31|🏆 COMPUTER SCIENCE BOARD EXAM|Exam day — halka revision|Mission complete Mister! 🎉|—`.trim().split("\n").map(l=>{const[a,b,c,d,e]=l.split("|");return{date:a,main:b,second:c,eng:d,cs:e}});
+const VIDEOS={"2026-12-13":{main:"https://www.youtube.com/watch?v=vvOxKA9dups",second:"https://www.youtube.com/watch?v=bJyyUSEH_ao",eng:"https://www.youtube.com/watch?v=J0WIkrhAFCo",cs:"https://youtube.com/playlist?list=PLVLoWQFkZbhWhOaD3ptrQQTfzVzhMxR5Z&index=1"}};
+const CS_PLAYLIST="https://youtube.com/playlist?list=PLVLoWQFkZbhWhOaD3ptrQQTfzVzhMxR5Z";
+const pw=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent("Physics Wallah Class 12 "+q);
+const $=id=>document.getElementById(id);
+const store=JSON.parse(localStorage.getItem("mission12")||"{}");store.done=store.done||{};store.counts=store.counts||{};store.extra=store.extra||{};
+const save=()=>localStorage.setItem("mission12",JSON.stringify(store));
+function istToday(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"})).toISOString().slice(0,10)}
+let cur=istToday();if(cur<"2026-12-13")cur="2026-12-13";if(cur>"2027-03-31")cur="2027-03-31";
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function tasksFor(r){const v=VIDEOS[r.date]||{};const exam=r.main.includes("BOARD EXAM");
+ return[
+ {id:"wake",time:"7:30 AM",t:"🌅 Uthna + fresh + pani",d:"Alarm band, bistar chhodo Mister!"},
+ {id:"cs",time:"8:00–8:30 AM",t:"💻 Computer Science: "+r.cs,d:`<a target="_blank" href="${v.cs||CS_PLAYLIST}">▶ CS playlist video kholo</a> • Code khud likh kar chalao`},
+ {id:"shop",time:"9:30 AM–4:00 PM",t:"🏪 Dukaan / kaam + Business",d:"NFC card sell, T-shirt order, 20 client calls — neeche count karo"},
+ {id:"home",time:"4:00–7:00 PM",t:"🏠 Ghar, aaram, khana",d:"Thoda rest, phir padhai ke liye taiyaar"},
+ {id:"lec1",time:"7:00–8:00 PM",t:"📖 Main lecture pura: "+r.main,d:`<a target="_blank" href="${v.main||pw(r.main)}">▶ PW video kholo</a> • Notes: formula, concept, example`},
+ {id:"second",time:"8:00–9:00 PM",t:"📗 Dusra subject: "+r.second,d:`<a target="_blank" href="${v.second||pw(r.second)}">▶ PW video kholo</a> • NCERT + sawal + revision`},
+ {id:"dinner",time:"9:00–9:30 PM",t:"🍽️ Dinner + break",d:"Khana khao, phone side rakho"},
+ {id:"eng",time:"9:30–10:00 PM",t:"✍️ English / Extra: "+r.eng,d:`<a target="_blank" href="${v.eng||pw("English "+r.eng)}">▶ PW video kholo</a> • Summary/theme + likhit uttar`},
+ {id:"main",time:"10:00 PM–12:00 AM",t:exam?"🏆 "+r.main:"🔥 Main Class (2 ghante): "+r.main,d:exam?"Halka revision, samay par sona. All the best!":`<a target="_blank" href="${v.main||pw(r.main)}">▶ PW lecture continue karo</a> • Numericals/MCQ + PYQ + Error Notebook`},
+ {id:"check",time:"11:55 PM",t:"✅ Checklist + kal ki taiyaari",d:"Aaj kya hua, kya baki? Kitabein/topic taiyaar rakho"},
+ {id:"sleep",time:"12:00 AM",t:"😴 Sona",d:"Phone side, 7:30 uthna hai"}]}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function render(){const r=R.find(x=>x.date===cur)||R[0];cur=r.date;$("datePick").value=cur;$("dateTitle").textContent=fmt(cur);
+ const ts=tasksFor(r);const ex=store.extra[cur]||[];
+ const all=[...ts,...ex.map((x,i)=>({id:"x"+i,time:"Apna kaam",t:"📌 "+x,d:""}))];
+ $("tasks").innerHTML=all.map(t=>{const done=store.done[cur+":"+t.id];return`<div class="task ${done?"done":""}"><button class="tick" data-tick="${t.id}">${done?"✓":""}</button><div><div class="time">${t.time}</div><div class="tt">${t.t}</div><div class="td">${t.d}</div></div></div>`}).join("");
+ document.querySelectorAll("[data-tick]").forEach(b=>b.onclick=()=>{const k=cur+":"+b.dataset.tick;store.done[k]=!store.done[k];if(!store.done[k])delete store.done[k];save();render();if(store.done[k])toast("Shabash Mister! ✅ Done")});
+ const doneN=all.filter(t=>store.done[cur+":"+t.id]).length,pct=all.length?Math.round(doneN/all.length*100):0;
+ $("prog").style.width=pct+"%";$("sDone").textContent=doneN+"/"+all.length;$("sPct").textContent=pct+"%";
+ $("sTotal").textContent=Object.keys(store.done).length;
+ $("sDays").textContent=Math.max(0,Math.ceil((new Date("2027-02-16")-new Date(istToday()))/864e5));
+ const c=store.counts[cur]||{};$("cNfc").textContent=c.nfc||0;$("cTee").textContent=c.tee||0;$("cCall").textContent=c.call||0;$("cWa").textContent=c.wa||0;
+ renderAll($("search").value||"")}
+function renderAll(q){q=q.toLowerCase();$("allList").innerHTML=R.filter(r=>!q||(r.main+r.second+r.eng+r.cs+r.date).toLowerCase().includes(q))
+ .map(r=>`<div class="allrow" data-d="${r.date}"><b>${fmt(r.date)}</b><br>${r.main} • ${r.second} • ${r.eng} • CS: ${r.cs}</div>`).join("")||'<p class="note">Kuch nahi mila</p>';
+ document.querySelectorAll(".allrow").forEach(el=>el.onclick=()=>{cur=el.dataset.d;render();window.scrollTo({top:0,behavior:"smooth"})})}
+$("search").oninput=e=>renderAll(e.target.value);
+$("prevD").onclick=()=>{const i=R.findIndex(r=>r.date===cur);if(i>0){cur=R[i-1].date;render()}};
+$("nextD").onclick=()=>{const i=R.findIndex(r=>r.date===cur);if(i<R.length-1){cur=R[i+1].date;render()}};
+$("datePick").onchange=e=>{if(R.some(r=>r.date===e.target.value)){cur=e.target.value;render()}else toast("13 Dec – 31 Mar ke beech ki date chuno")};
+$("todayBtn").onclick=()=>{cur=istToday();if(cur<"2026-12-13")cur="2026-12-13";render()};
+$("addTodo").onclick=()=>{const v=$("newTodo").value.trim();if(!v)return;(store.extra[cur]=store.extra[cur]||[]).push(v);$("newTodo").value="";save();render();toast("Add ho gaya ✅")};
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const[k,d]=b.dataset.c.split("|");store.counts[cur]=store.counts[cur]||{};store.counts[cur][k]=Math.max(0,(store.counts[cur][k]||0)+ +d);save();render()});
+const EXAMS=[["Physics","2027-02-16"],["Chemistry","2027-02-27"],["English","2027-03-05"],["Biology","2027-03-25"],["Computer Science","2027-03-31"]];
+$("exams").innerHTML=EXAMS.map(([n,d])=>`<div class="exam glass"><span>${n}</span><b>${Math.max(0,Math.ceil((new Date(d)-new Date(istToday()))/864e5))} din</b><span class="note">${fmt(d)}</span></div>`).join("");
+document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".dock button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.go).scrollIntoView({behavior:"smooth"})});
+/* Install PWA */
+let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}
+ else toast("Chrome menu ⋮ → Add to Home screen / Install app dabao")};
+/* Notifications + alarm (app open/installed) */
+const ALARMS=[["07:30","🌅 Uth jao Mister!","Fresh ho, 8 baje CS class hai"],["08:00","💻 CS Class","Aaj ka CS topic shuru karo"],["09:30","🏪 Dukaan time","NFC sell + T-shirt order + calls"],["16:00","🏠 Ghar time","Aaram karo, 7 baje lecture hai"],["19:00","📖 Main lecture","PW lecture pura karo"],["20:00","📗 Dusra subject","NCERT + sawal + revision"],["21:00","🍽️ Dinner","Khana khao Mister"],["21:30","✍️ English time","30 minute English"],["22:00","🔥 Main Class 2 ghante","Phone side, sirf padhai"],["23:55","✅ Checklist","Kal ki taiyaari karo"],["00:00","😴 Sone ka time","Good night Mister"]];
+function beep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.25;o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.28)})}catch(e){}}
+async function notify(title,body){beep();toast(title+" — "+body);
+ if("Notification"in window&&Notification.permission==="granted"){
+  try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:"icon.svg",badge:"icon.svg",vibrate:[300,150,300],tag:"mission12"})}
+  catch(e){new Notification(title,{body,icon:"icon.svg"})}}}
+function notifState(){$("notifState").textContent="Notification: "+(("Notification"in window)?Notification.permission:"support nahi hai")+" • App khula/installed ho to har time par alarm aayega"}
+async function enableNotif(){if(!("Notification"in window)){toast("Is browser me notification support nahi");return}
+ const p=await Notification.requestPermission();notifState();
+ if(p==="granted")notify("🔔 Notification ON ho gaya Mister!","Har timetable time par yaad dilaungi");else toast("Allow nahi hua — Chrome settings se Allow karo")}
+$("notifBtn").onclick=enableNotif;$("notifBtn2").onclick=enableNotif;
+$("testNotif").onclick=()=>notify("🔔 Test Notification","Mission 12th 85% — kaam kar raha hai Mister!");
+$("alarmBtn").onclick=()=>notify("⏰ Alarm Test","Aise hi har time par bajega Mister");
+let lastFired="";
+setInterval(()=>{const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+ const hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+ const a=ALARMS.find(x=>x[0]===hm);const key=now.toDateString()+hm;
+ if(a&&lastFired!==key){lastFired=key;notify(a[1],a[2])}},20000);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+notifState();render();
+</script></body></html>
