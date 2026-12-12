@@ -189,6 +189,7 @@ body{background:#0b0b0f}
 .subj .progMini{height:5px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:9px;overflow:hidden}
 .subj .progMini i{display:block;height:100%;background:#e1061e;border-radius:99px}
 .subj.hide{display:none}
+.playLinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.playLinks a{color:#0b0b10;background:linear-gradient(135deg,#e8c15a,#e1061e);color:#fff;font-weight:900;font-size:12.5px;padding:6px 12px;border-radius:99px;text-decoration:none}.playLinks a:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.subj,.subj img,.playNow,.myList,.sidebar a{transition:none}}
 </style></head><body><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="toast"></div>
 <aside class="sidebar"><div class="logo">MISSION<br><span>12TH</span> <em>85%</em></div><div class="tagline">BOARD 2027 • VISION</div>
@@ -369,26 +370,133 @@ const R=`2026-12-13|Electric Charges and Fields P1|Biology: Sexual Reproduction 
 2027-03-29|CS Sample Paper 1|Galat sawal sudharna|Important programs|Programs
 2027-03-30|CS Sample Paper 2 + final revision|SQL + Python formulas|Halka revision, samay par sona|Halka CS
 2027-03-31|🏆 COMPUTER SCIENCE BOARD EXAM|Exam day — halka revision|Mission complete Mister! 🎉|—`.trim().split("\n").map(l=>{const[a,b,c,d,e]=l.split("|");return{date:a,main:b,second:c,eng:d,cs:e}});
-const VIDEOS={"2026-12-13":{main:"https://www.youtube.com/watch?v=vvOxKA9dups",second:"https://www.youtube.com/watch?v=bJyyUSEH_ao",eng:"https://www.youtube.com/watch?v=J0WIkrhAFCo",cs:"https://youtube.com/playlist?list=PLVLoWQFkZbhWhOaD3ptrQQTfzVzhMxR5Z&index=1"}};
+/* Lecture links: har topic ka EK single YouTube video.
+   Physics/Chemistry/Biology = PW / NCERT Wallah one-shot (P1/P2/PYQ din wahi video continue).
+   English = PW jahan mila, warna chapter-wise Magnet Brains (PW ke paas sirf marathon hai).
+   CS = sirf Mister ki playlist se single video (index ke saath); jahan index verify nahi
+   (Networks, Python-SQL) wahan playlist khulti hai. Exact na mile to labelled PW search. */
 const CS_PLAYLIST="https://youtube.com/playlist?list=PLVLoWQFkZbhWhOaD3ptrQQTfzVzhMxR5Z";
-const pw=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent("Physics Wallah Class 12 "+q);
+const csV=i=>CS_PLAYLIST+"&index="+i;
+const yt=id=>"https://www.youtube.com/watch?v="+id;
+const LECTURE_RULES=[
+ // Physics (PW/NCERT Wallah)
+ [["electric charges","electrostatics"],yt("vvOxKA9dups")],
+ [["electrostatic potential","capacitance"],yt("KV5HL1AgLeY")],
+ [["current electricity"],yt("vUCDSDWyX4c")],
+ [["moving charges"],yt("lYqCUYI9D7Y")],
+ [["magnetism and matter","magnetism + emi","magnetism matter"],yt("lWbUXCr3FOk")],
+ [["electromagnetic induction","emi"],yt("4U2veZ4IqnE")],
+ [["alternating current"],yt("AvsI2cwkTFw")],
+ [["electromagnetic waves","em waves"],yt("qbv4lWVUSw4")],
+ [["ray optics"],yt("aWZrNhD2S3k")],
+ [["wave optics"],yt("yY6ChKn7thM")],
+ [["dual nature"],yt("OH0syg0zlBU")],
+ [["atoms"],yt("YuU3gaY34dI")],
+ [["nuclei"],yt("MLxoHc8jxgo")],
+ [["semiconductor"],yt("4Zk4W7gfCQw")],
+ [["physics sample","physics pyq","physics weak","full physics","physics full","physics revision","formula diagrams"],yt("k0ZqxDVlS2U")],
+ // Chemistry (PW/NCERT Wallah)
+ [["solutions"],yt("w708qR3wZMk")],
+ [["electrochemistry"],yt("PC1u_KkEEL4")],
+ [["chemical kinetics","kinetics"],yt("7WNspwf03LY")],
+ [["d- and f","d/f","d and f"],yt("Dj2UQIqlETs")],
+ [["coordination"],yt("7m-EuK4HyFo")],
+ [["haloalkanes"],yt("0_FOCIZiljw")],
+ [["alcohols","phenols","ethers"],yt("dN7-7GyTA9o")],
+ [["aldehydes","ketones","carboxylic"],yt("uxZlQlbrvmw")],
+ [["amines"],yt("lkAbtIASF4o")],
+ [["biomolecules"],yt("neCiz1bHXGQ")],
+ // Biology (PW/NCERT Wallah)
+ [["sexual reproduction","reproduction flowering"],yt("bJyyUSEH_ao")],
+ [["human reproduction"],yt("1zpGM3wl3qM")],
+ [["reproductive health"],yt("bMr1f0XkL3k")],
+ [["inheritance"],yt("6azOeLIJT20")],
+ [["molecular basis","molecular"],yt("bptWgjQ_jFA")],
+ [["evolution"],yt("UhNT6wM9sng")],
+ [["human health"],yt("F8TPIH30tAQ")],
+ [["microbes"],yt("ka_rvqVnlNo")],
+ [["biotechnology principles","biotech principles"],yt("9Vkj16S_30A")],
+ [["biotechnology applications","biotech applications","biotechnology"],yt("530GYX9C1vU")],
+ [["organisms and populations","organisms"],yt("sg_DKf3OvRw")],
+ [["ecosystem","ecology"],yt("pJ1FAXjigik")],
+ [["biodiversity"],yt("XLRxoLcyhuw")],
+ [["genetics"],yt("6azOeLIJT20")],
+ [["reproduction"],yt("1zpGM3wl3qM")],
+ // English (PW jahan mila, warna Magnet Brains chapter video)
+ [["last lesson"],yt("J0WIkrhAFCo")],
+ [["lost spring"],yt("4LZtF5eeHMY")],
+ [["deep water"],yt("lx0tv6Wm7d4")],
+ [["rattrap"],yt("rvmaM-lMGdc")],
+ [["indigo"],yt("lfQKLucj6Es")],
+ [["poets and pancakes"],yt("fZm3C5e3qlI")],
+ [["the interview"],yt("TNpG6H0dAJQ")],
+ [["going places"],yt("9ojnpYu7hU0")],
+ [["my mother"],yt("g9KeMGwgTG8")],
+ [["keeping quiet"],yt("VSnHAC8hrF8")],
+ [["thing of beauty"],yt("5hRxngpPaJM")],
+ [["roadside stand"],yt("VsHB__gN93w")],
+ [["aunt jennifer"],yt("_orzOy0DVvk")],
+ [["third level"],yt("0BHy3cxdeyY")],
+ [["tiger king"],yt("riiDKjbB1VQ")],
+ [["journey to the end","journey"],yt("9HLWqJLZD7Y")],
+ [["the enemy"],yt("oppE-JloUt0")],
+ [["on the face of it"],yt("NH4TFTLB0pA")],
+ [["memories"],yt("XMjt1RbA9Ec")],
+ [["writing skills","notice","invitation","formal letter","article/report","english writing","writing practice","writing"],yt("TIljSNHXJyg")],
+ [["reading comprehension","reading practice"],yt("HxP9JFanIMI")],
+ [["flamingo","vistas","poems","literature","english final","english sample","english revision","english literature","english questions"],yt("J0WIkrhAFCo")]
+];
+const CS_RULES=[
+ [["try-except"],csV(6)],
+ [["exception"],csV(2)],
+ [["csv"],csV(26)],
+ [["binary"],csV(22)],
+ [["text file"],csV(14)],
+ [["read/write"],csV(19)],
+ [["file modes"],csV(16)],
+ [["file handling","file practice","file programs","text/binary"],csV(14)],
+ [["stack"],csV(27)],
+ [["dbms"],csV(78)],
+ [["sql select","select"],csV(94)],
+ [["sql where","where"],csV(94)],
+ [["sql functions"],csV(96)],
+ [["group by"],csV(97)],
+ [["order by"],csV(94)],
+ [["update/delete"],csV(95)],
+ [["sql basics"],csV(88)],
+ [["sql"],csV(94)],
+ [["python revision","python functions","functions","function arguments","scope","python practice","python"],csV(1)]
+];
+const pwSearch=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent("Physics Wallah Class 12 "+q);
+function lectureFor(topic,slot){
+ const t=(topic||"").toLowerCase().trim();
+ if(!t||t==="—"||t.includes("board exam")||t.includes("exam day")||t.includes("all the best")||t.includes("mission complete"))return null;
+ const isCS=slot==="cs"||/\b(cs|sql|dbms|stack|networks?|csv|binary|exception|try-except|python|file handling|text files?|programs?)\b/.test(t)&&!/biology|chemistry|english/.test(t);
+ if(isCS){
+   for(const[ks,u]of CS_RULES)if(ks.some(k=>t.includes(k)))return{url:u,exact:true,label:"▶ CS lecture dekho — YouTube playlist"};
+   return{url:CS_PLAYLIST,exact:false,label:"▶ CS playlist kholo — topic ka video playlist me hai"};
+ }
+ for(const[ks,u]of LECTURE_RULES)if(ks.some(k=>t.includes(k)))return{url:u,exact:true,label:"▶ Lecture dekho — YouTube"};
+ return{url:pwSearch(topic.replace(/^(biology|chemistry|english|physics final|chemistry final|english final|biology final|cs final):\s*/i,"")),exact:false,label:"🔍 PW search kholo (exact video abhi set nahi)"};
+}
+const lecLink=(topic,extra,slot)=>{const l=lectureFor(topic,slot);return l?`<a target="_blank" rel="noopener" href="${l.url}">${l.label}</a>${extra?" • "+extra:""}`:(extra||"")};
 const $=id=>document.getElementById(id);
 const store=JSON.parse(localStorage.getItem("mission12")||"{}");store.done=store.done||{};store.counts=store.counts||{};store.extra=store.extra||{};
 const save=()=>localStorage.setItem("mission12",JSON.stringify(store));
 function istToday(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"})).toISOString().slice(0,10)}
 let cur=istToday();if(cur<"2026-12-13")cur="2026-12-13";if(cur>"2027-03-31")cur="2027-03-31";
 const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-function tasksFor(r){const v=VIDEOS[r.date]||{};const exam=r.main.includes("BOARD EXAM");
+function tasksFor(r){const exam=r.main.includes("BOARD EXAM");
  return[
  {id:"wake",time:"7:30 AM",t:"🌅 Uthna + fresh + pani",d:"Alarm band, bistar chhodo Mister!"},
- {id:"cs",time:"8:00–8:30 AM",t:"💻 Computer Science: "+r.cs,d:`<a target="_blank" href="${v.cs||CS_PLAYLIST}">▶ CS playlist video kholo</a> • Code khud likh kar chalao`},
+ {id:"cs",time:"8:00–8:30 AM",t:"💻 Computer Science: "+r.cs,d:lecLink(r.cs,"Code khud likh kar chalao","cs")},
  {id:"shop",time:"9:30 AM–4:00 PM",t:"🏪 Dukaan / kaam + Business",d:"NFC card sell, T-shirt order, 20 client calls — neeche count karo"},
  {id:"home",time:"4:00–7:00 PM",t:"🏠 Ghar, aaram, khana",d:"Thoda rest, phir padhai ke liye taiyaar"},
- {id:"lec1",time:"7:00–8:00 PM",t:"📖 Main lecture pura: "+r.main,d:`<a target="_blank" href="${v.main||pw(r.main)}">▶ PW video kholo</a> • Notes: formula, concept, example`},
- {id:"second",time:"8:00–9:00 PM",t:"📗 Dusra subject: "+r.second,d:`<a target="_blank" href="${v.second||pw(r.second)}">▶ PW video kholo</a> • NCERT + sawal + revision`},
+ {id:"lec1",time:"7:00–8:00 PM",t:"📖 Main lecture pura: "+r.main,d:lecLink(r.main,"Notes: formula, concept, example","main")},
+ {id:"second",time:"8:00–9:00 PM",t:"📗 Dusra subject: "+r.second,d:lecLink(r.second,"NCERT + sawal + revision","second")},
  {id:"dinner",time:"9:00–9:30 PM",t:"🍽️ Dinner + break",d:"Khana khao, phone side rakho"},
- {id:"eng",time:"9:30–10:00 PM",t:"✍️ English / Extra: "+r.eng,d:`<a target="_blank" href="${v.eng||pw("English "+r.eng)}">▶ PW video kholo</a> • Summary/theme + likhit uttar`},
- {id:"main",time:"10:00 PM–12:00 AM",t:exam?"🏆 "+r.main:"🔥 Main Class (2 ghante): "+r.main,d:exam?"Halka revision, samay par sona. All the best!":`<a target="_blank" href="${v.main||pw(r.main)}">▶ PW lecture continue karo</a> • Numericals/MCQ + PYQ + Error Notebook`},
+ {id:"eng",time:"9:30–10:00 PM",t:"✍️ English / Extra: "+r.eng,d:lecLink(r.eng,"Summary/theme + likhit uttar","eng")},
+ {id:"main",time:"10:00 PM–12:00 AM",t:exam?"🏆 "+r.main:"🔥 Main Class (2 ghante): "+r.main,d:exam?"Halka revision, samay par sona. All the best!":lecLink(r.main,"Wahi lecture continue + Numericals/MCQ + PYQ + Error Notebook","main")},
  {id:"check",time:"11:55 PM",t:"✅ Checklist + kal ki taiyaari",d:"Aaj kya hua, kya baki? Kitabein/topic taiyaar rakho"},
  {id:"sleep",time:"12:00 AM",t:"😴 Sona",d:"Phone side, 7:30 uthna hai"}]}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
@@ -404,8 +512,10 @@ function render(){const r=R.find(x=>x.date===cur)||R[0];cur=r.date;$("datePick")
  const c=store.counts[cur]||{};$("cNfc").textContent=c.nfc||0;$("cTee").textContent=c.tee||0;$("cCall").textContent=c.call||0;$("cWa").textContent=c.wa||0;
  renderAll($("search").value||"")}
 function renderAll(q){q=q.toLowerCase();$("allList").innerHTML=R.filter(r=>!q||(r.main+r.second+r.eng+r.cs+r.date).toLowerCase().includes(q))
- .map(r=>`<div class="allrow" data-d="${r.date}"><b>${fmt(r.date)}</b><br>${r.main} • ${r.second} • ${r.eng} • CS: ${r.cs}</div>`).join("")||'<p class="note">Kuch nahi mila</p>';
- document.querySelectorAll(".allrow").forEach(el=>el.onclick=()=>{cur=el.dataset.d;render();window.scrollTo({top:0,behavior:"smooth"})})}
+ .map(r=>{const pl=(tp,nm,slot)=>{const l=lectureFor(tp,slot);return l?`<a target="_blank" rel="noopener" href="${l.url}" title="${l.exact?"Lecture video":"Search / playlist"}">▶ ${nm}</a>`:""};
+  return`<div class="allrow" data-d="${r.date}"><b>${fmt(r.date)}</b><br>${r.main} • ${r.second} • ${r.eng} • CS: ${r.cs}<div class="playLinks">${pl(r.main,"Main","main")}${pl(r.second,"Dusra","second")}${pl(r.eng,"English","eng")}${pl(r.cs,"CS","cs")}</div></div>`}).join("")||'<p class="note">Kuch nahi mila</p>';
+ document.querySelectorAll(".allrow").forEach(el=>el.onclick=()=>{cur=el.dataset.d;render();window.scrollTo({top:0,behavior:"smooth"})});
+ document.querySelectorAll(".allrow a").forEach(a=>a.onclick=e=>e.stopPropagation())}
 $("search").oninput=e=>renderAll(e.target.value);
 $("prevD").onclick=()=>{const i=R.findIndex(r=>r.date===cur);if(i>0){cur=R[i-1].date;render()}};
 $("nextD").onclick=()=>{const i=R.findIndex(r=>r.date===cur);if(i<R.length-1){cur=R[i+1].date;render()}};
@@ -493,15 +603,16 @@ notifState();render();
   const r=R.find(x=>x.date===cur)||R[0];
   const pct=parseInt(document.getElementById("sPct").textContent,10)||0;
   const cards=[
-   ["🔥 Main Class","10 PM–12 AM • "+r.main,"https://images.unsplash.com/photo-1509228468518-180dd4864904?w=700&q=70&auto=format&fit=crop",Math.max(12,pct)],
-   ["📗 Dusra Subject","8–9 PM • "+r.second,"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&q=70&auto=format&fit=crop",Math.max(8,pct-10)],
-   ["✍️ English","9:30–10 PM • "+r.eng,"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&q=70&auto=format&fit=crop",Math.max(6,pct-20)],
-   ["💻 Computer Science","8–8:30 AM • "+r.cs,"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700&q=70&auto=format&fit=crop",Math.max(10,pct-5)]
+   ["🔥 Main Class","10 PM–12 AM • "+r.main,"https://images.unsplash.com/photo-1509228468518-180dd4864904?w=700&q=70&auto=format&fit=crop",Math.max(12,pct),r.main],
+   ["📗 Dusra Subject","8–9 PM • "+r.second,"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&q=70&auto=format&fit=crop",Math.max(8,pct-10),r.second],
+   ["✍️ English","9:30–10 PM • "+r.eng,"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&q=70&auto=format&fit=crop",Math.max(6,pct-20),r.eng],
+   ["💻 Computer Science","8–8:30 AM • "+r.cs,"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700&q=70&auto=format&fit=crop",Math.max(10,pct-5),r.cs]
   ];
-  rail.innerHTML=cards.map(c=>'<article class="subj" data-go-today="1"><img src="'+c[2]+'" alt=""><span class="play">▶</span><div class="meta"><b>'+c[0]+'</b><span>'+c[1]+'</span><div class="progMini"><i style="width:'+Math.min(100,c[3])+'%"></i></div></div></article>').join("");
+  rail.innerHTML=cards.map(c=>{const l=lectureFor(c[4],c[0].includes("Computer")?"cs":"");return '<article class="subj" '+(l?'data-video="'+l.url+'" title="Lecture kholo"':'data-go-today="1"')+'><img src="'+c[2]+'" alt=""><span class="play">▶</span><div class="meta"><b>'+c[0]+'</b><span>'+c[1]+'</span><div class="progMini"><i style="width:'+Math.min(100,c[3])+'%"></i></div></div></article>'}).join("");
+  rail.querySelectorAll("[data-video]").forEach(el=>el.onclick=()=>window.open(el.dataset.video,"_blank","noopener"));
  }catch(e){}
  const goToday=()=>document.getElementById("todaySec").scrollIntoView({behavior:"smooth"});
- document.getElementById("playNowBtn").onclick=goToday;
+ document.getElementById("playNowBtn").onclick=()=>{const rr=R.find(x=>x.date===cur)||R[0];const l=lectureFor(rr.main,"main");if(l)window.open(l.url,"_blank","noopener");else goToday()};
  document.getElementById("myListBtn").onclick=()=>{document.getElementById("allSec").scrollIntoView({behavior:"smooth"});toast("My List: poora A–Z timetable 📅")};
  document.querySelectorAll("[data-go-today]").forEach(el=>el.onclick=goToday);
  document.querySelectorAll("#trendingRail .subj").forEach(el=>el.onclick=()=>{
