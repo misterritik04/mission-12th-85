@@ -46,13 +46,36 @@ h2{font-size:21px;margin:4px 0 12px}.card{padding:18px;margin:14px 0;animation:r
 #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-90px);z-index:20;background:linear-gradient(90deg,#16a34a,#0891b2);padding:13px 20px;border-radius:99px;font-weight:900;transition:.4s;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.pics img{height:92px}}
+
+/* BBC Earth / GROW style hero */
+.hero{min-height:100svh;margin-left:-14px;margin-right:-14px;margin:0;padding:0;border-radius:0;border:0;background:#0b120c}
+.hero>img{opacity:1;filter:brightness(.82) saturate(1.05);animation:heroZoom 24s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08) translateY(-10px)}}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 55%,rgba(0,0,0,.72));z-index:1}
+.hero>*{z-index:2}
+.topnav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 22px;font-size:12px;font-weight:800;letter-spacing:2px}
+.topnav .brand{font-size:15px;letter-spacing:3px}.topnav a{color:#fff;text-decoration:none;opacity:.9;margin-left:18px}
+.heroMid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.kicker{letter-spacing:6px;font-weight:800;font-size:clamp(11px,2.4vw,17px);text-shadow:0 2px 18px #000}
+h1{font-size:clamp(64px,17vw,190px);line-height:.92;letter-spacing:-2px;color:#fff;background:none;-webkit-text-fill-color:#fff;text-shadow:0 10px 45px rgba(0,0,0,.55);margin:8px 0}
+h1 .lime{color:#a3e635;-webkit-text-fill-color:#a3e635}
+.heroSub{font-weight:700;text-shadow:0 2px 14px #000;max-width:640px}
+.heroBottom{position:absolute;left:0;right:0;bottom:0;padding:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.heroBottom .note{color:#e7f5e9;max-width:300px;text-shadow:0 1px 10px #000}
+.cta{border:1px solid rgba(255,255,255,.85);background:rgba(0,0,0,.25);backdrop-filter:blur(8px);color:#fff;padding:14px 34px;letter-spacing:3px;font-weight:800;cursor:pointer;font-size:13px}
+.cta:hover{background:#a3e635;color:#102006;border-color:#a3e635}
+.wrap{padding-top:0}
+@media(max-width:640px){.topnav a{display:none}.heroBottom{justify-content:center;text-align:center}.heroBottom .note{display:none}}
 </style></head><body><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="toast"></div>
 <div class="wrap">
-<header class="hero glass"><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=70&auto=format&fit=crop" alt="">
-<span class="tag">CBSE CLASS 12 • BOARD 2027</span><h1>Mission 12th 85% 🎯</h1>
-<p class="sub">Ritik Roushan • Physics • Chemistry • Biology • English • Computer Science<br>13 Dec 2026 – 31 Mar 2027 • Roz 5 ghante padhai + dukaan + business</p>
-<div class="row"><button class="btn" id="installBtn">📲 App Install Karo</button><button class="btn alt" id="notifBtn">🔔 Notification ON Karo</button><button class="btn alt" id="alarmBtn">⏰ Alarm Test</button></div>
-<p class="note" style="margin-top:10px" id="notifState"></p></header>
+<header class="hero glass"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=75&auto=format&fit=crop" alt="Nature">
+<nav class="topnav"><span>☰&nbsp;&nbsp;TODAY&nbsp;&nbsp;TIMETABLE</span><span class="brand">MISSION&nbsp;12TH</span><span><a href="#bizSec">BUSINESS</a><a href="#examSec">EXAM</a><a href="#alarmSec">ALARM</a></span></nav>
+<div class="heroMid"><div class="kicker">CBSE CLASS 12 • BOARD 2027 • ONE GOAL</div><h1>MISSION<br><span class="lime">12TH 85%</span></h1>
+<p class="heroSub">Ritik Roushan • Physics • Chemistry • Biology • English • Computer Science<br>13 Dec 2026 – 31 Mar 2027</p></div>
+<div class="heroBottom"><p class="note">Roz 5 ghante padhai + dukaan + NFC/T-shirt business. Ek din bhi nahi chhootega.</p>
+<button class="cta" onclick="document.getElementById('todaySec').scrollIntoView({behavior:'smooth'})">AAJ KA PLAN ↓</button>
+<div class="row" style="margin:0"><button class="btn" id="installBtn">📲 App Install Karo</button><button class="btn alt" id="notifBtn">🔔 Notification ON Karo</button><button class="btn alt" id="alarmBtn">⏰ Alarm Test</button></div>
+<p class="note" id="notifState" style="width:100%"></p></div></header>
 
 <section class="stats">
 <div class="stat glass"><b id="sDays">0</b><span>Physics exam me din</span></div>
