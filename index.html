@@ -218,7 +218,7 @@ body{background:#0b0b0f}
 <section class="rowSec" id="trendingSec"><h2>🔥 Trending Now <span>— Subjects</span></h2><div class="rail" id="trendingRail">
 <article class="subj" data-q="Physics"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=700&q=70&auto=format&fit=crop" alt="Physics"><span class="badge">TOP 1</span><span class="play">▶</span><div class="meta"><b>Physics</b><span>Numericals • Derivations • PYQ</span></div></article>
 <article class="subj" data-q="Chemistry"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&q=70&auto=format&fit=crop" alt="Chemistry"><span class="badge">TOP 2</span><span class="play">▶</span><div class="meta"><b>Chemistry</b><span>Reactions • NCERT • PYQ</span></div></article>
-<article class="subj" data-q="Biology"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&q=70&auto=format&fit=crop" alt="Biology"><span class="badge">TOP 3</span><span class="play">▶</span><div class="meta"><b>Biology</b><span>NCERT Line-by-Line • Diagrams</span></div></article>
+<article class="subj" data-q="Biology"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&q=70&auto=format&fit=crop" alt="Biology"><span class="badge">TOP 3</span><span class="play">▶</span><div class="meta"><b>Biology</b><span>Vipin Sir • NCERT Line-by-Line • Diagrams</span></div></article>
 <article class="subj" data-q="English"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=700&q=70&auto=format&fit=crop" alt="English"><span class="badge">TOP 4</span><span class="play">▶</span><div class="meta"><b>English</b><span>Flamingo • Vistas • Writing</span></div></article>
 <article class="subj" data-q="Computer"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700&q=70&auto=format&fit=crop" alt="Computer Science"><span class="badge">TOP 5</span><span class="play">▶</span><div class="meta"><b>Computer Science</b><span>Python • SQL • Programs</span></div></article>
 </div></section>
@@ -371,7 +371,7 @@ const R=`2026-12-13|Electric Charges and Fields P1|Biology: Sexual Reproduction 
 2027-03-30|CS Sample Paper 2 + final revision|SQL + Python formulas|Halka revision, samay par sona|Halka CS
 2027-03-31|🏆 COMPUTER SCIENCE BOARD EXAM|Exam day — halka revision|Mission complete Mister! 🎉|—`.trim().split("\n").map(l=>{const[a,b,c,d,e]=l.split("|");return{date:a,main:b,second:c,eng:d,cs:e}});
 /* Lecture links: har topic ka EK single YouTube video.
-   Physics/Chemistry/Biology = PW / NCERT Wallah one-shot (P1/P2/PYQ din wahi video continue).
+   Physics/Chemistry = PW / NCERT Wallah one-shot; Biology = Vipin Sir one-shot (P1/P2/PYQ din wahi video continue).
    English = PW jahan mila, warna chapter-wise Magnet Brains (PW ke paas sirf marathon hai).
    CS = sirf Mister ki playlist se single video (index ke saath); jahan index verify nahi
    (Networks, Python-SQL) wahan playlist khulti hai. Exact na mile to labelled PW search. */
@@ -406,22 +406,22 @@ const LECTURE_RULES=[
  [["aldehydes","ketones","carboxylic"],yt("uxZlQlbrvmw")],
  [["amines"],yt("lkAbtIASF4o")],
  [["biomolecules"],yt("neCiz1bHXGQ")],
- // Biology (PW/NCERT Wallah)
- [["sexual reproduction","reproduction flowering"],yt("bJyyUSEH_ao")],
- [["human reproduction"],yt("1zpGM3wl3qM")],
- [["reproductive health"],yt("bMr1f0XkL3k")],
- [["inheritance"],yt("6azOeLIJT20")],
- [["molecular basis","molecular"],yt("bptWgjQ_jFA")],
- [["evolution"],yt("UhNT6wM9sng")],
- [["human health"],yt("F8TPIH30tAQ")],
- [["microbes"],yt("ka_rvqVnlNo")],
- [["biotechnology principles","biotech principles"],yt("9Vkj16S_30A")],
- [["biotechnology applications","biotech applications","biotechnology"],yt("530GYX9C1vU")],
- [["organisms and populations","organisms"],yt("sg_DKf3OvRw")],
- [["ecosystem","ecology"],yt("pJ1FAXjigik")],
- [["biodiversity"],yt("XLRxoLcyhuw")],
- [["genetics"],yt("6azOeLIJT20")],
- [["reproduction"],yt("1zpGM3wl3qM")],
+ // Biology (Vipin Sir — Vipin Sharma one-shot, har chapter)
+ [["sexual reproduction","reproduction flowering"],yt("HLm9povXCao")],
+ [["human reproduction"],yt("UlVRKEuj6v8")],
+ [["reproductive health"],yt("7zwCtjRUSbo")],
+ [["inheritance"],yt("4XM7lbceTLc")],
+ [["molecular basis","molecular"],yt("oYWw7RikUX8")],
+ [["evolution"],yt("pHwVkXRCi3M")],
+ [["human health"],yt("_m7j1DaL_Po")],
+ [["microbes"],yt("lanrWAtjJTQ")],
+ [["biotechnology principles","biotech principles"],yt("tV4t5pQ1S-4")],
+ [["biotechnology applications","biotech applications","biotechnology"],yt("qwcci4NpGa0")],
+ [["organisms and populations","organisms"],yt("M_CsjIfIicc")],
+ [["ecosystem","ecology"],yt("2wrwsPNOq-I")],
+ [["biodiversity"],yt("E6djKLNcDI8")],
+ [["genetics"],yt("4XM7lbceTLc")],
+ [["reproduction"],yt("UlVRKEuj6v8")],
  // English (PW jahan mila, warna Magnet Brains chapter video)
  [["last lesson"],yt("J0WIkrhAFCo")],
  [["lost spring"],yt("4LZtF5eeHMY")],
@@ -476,7 +476,9 @@ function lectureFor(topic,slot){
    for(const[ks,u]of CS_RULES)if(ks.some(k=>t.includes(k)))return{url:u,exact:true,label:"▶ CS lecture dekho — YouTube playlist"};
    return{url:CS_PLAYLIST,exact:false,label:"▶ CS playlist kholo — topic ka video playlist me hai"};
  }
- for(const[ks,u]of LECTURE_RULES)if(ks.some(k=>t.includes(k)))return{url:u,exact:true,label:"▶ Lecture dekho — YouTube"};
+ const isBio=/biology|sexual reproduction|human reproduction|reproductive health|inheritance|molecular|evolution|human health|microbes|biotech|organisms|ecosystem|biodiversity|genetics/.test(t);
+ for(const[ks,u]of LECTURE_RULES)if(ks.some(k=>t.includes(k)))return{url:u,exact:true,label:isBio?"▶ Biology lecture dekho — Vipin Sir":"▶ Lecture dekho — YouTube"};
+ if(isBio)return{url:"https://www.youtube.com/results?search_query="+encodeURIComponent("Vipin Sharma Sir Class 12 Biology "+topic.replace(/^biology( final)?:\s*/i,"")),exact:false,label:"🔍 Vipin Sir search kholo (Biology)"};
  return{url:pwSearch(topic.replace(/^(biology|chemistry|english|physics final|chemistry final|english final|biology final|cs final):\s*/i,"")),exact:false,label:"🔍 PW search kholo (exact video abhi set nahi)"};
 }
 const lecLink=(topic,extra,slot)=>{const l=lectureFor(topic,slot);return l?`<a target="_blank" rel="noopener" href="${l.url}">${l.label}</a>${extra?" • "+extra:""}`:(extra||"")};
